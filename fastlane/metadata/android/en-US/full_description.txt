@@ -1,0 +1,16 @@
+Maatram Hard Lock blocks the apps you pick for a set time, up to 90 minutes. Once a lock starts it cannot be cancelled; it ends on its own when the timer runs out.
+
+<b>Features</b>
+<ul>
+<li>Pick exactly which apps to lock. Nothing is pre-selected.</li>
+<li>Your sakura tree grows while you focus and drops a leaf each time you try to open a locked app.</li>
+<li>Garden with streaks, a home-screen widget, and a live sky.</li>
+<li>Mindful mode: a breathing pause before opening a picked app, and daily limits per app.</li>
+<li>Schedule a daily lock and get short motivation reminders.</li>
+<li>Optional link code to share one Hard Lock with maatram.co.in and the Maatram Chrome extension.</li>
+</ul>
+
+<b>Permissions</b>
+This app uses an Accessibility service to see which app is in front, so it can send locked apps to the home screen. It does not read or store screen content. Device Admin (optional) stops the app being uninstalled during a lock. Usage access (optional) sorts the app list by screen time and powers daily limits.
+
+If you enter a link code, the lock time and today's minutes for a few social apps are sent to maatram.co.in. Without a code, nothing leaves your phone.

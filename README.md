@@ -107,3 +107,7 @@ base64 -w0 release.keystore   # paste output into KEYSTORE_BASE64
   No app can stop that.
 - Full lock-down that even safe mode can't touch needs **Device Owner** mode
   (adb setup) — not used here by choice.
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).
