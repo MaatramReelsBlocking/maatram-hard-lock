@@ -38,6 +38,8 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         release {
+            // Same key as the debug build so updates install over old ones; throwaway debug key without secrets.
+            signingConfig = if (ks != null) signingConfigs.getByName("maatram") else signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
