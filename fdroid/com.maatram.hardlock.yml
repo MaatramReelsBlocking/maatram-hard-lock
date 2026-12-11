@@ -1,0 +1,26 @@
+# Draft for gitlab.com/fdroid/fdroiddata -> metadata/com.maatram.hardlock.yml
+# Fill License after the licence is chosen; set commit to the release tag once it exists.
+Categories:
+  - Time
+License: TODO-LICENSE
+WebSite: https://maatram.co.in
+SourceCode: https://github.com/MaatramReelsBlocking/maatram-hard-lock
+IssueTracker: https://github.com/MaatramReelsBlocking/maatram-hard-lock/issues
+
+AutoName: Maatram Hard Lock
+
+RepoType: git
+Repo: https://github.com/MaatramReelsBlocking/maatram-hard-lock.git
+
+Builds:
+  - versionName: 2.6.5-beta
+    versionCode: 28
+    commit: TODO-TAG
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 2.6.5-beta
+CurrentVersionCode: 28
