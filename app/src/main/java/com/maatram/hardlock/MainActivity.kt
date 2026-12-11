@@ -581,7 +581,7 @@ private fun SetupScreen(
                 )
             // No FLAG_ACTIVITY_NEW_TASK: Settings' DeviceAdminAdd silently finishes
             // when launched as a new task, which made this button do nothing.
-            ctx.startActivity(i)
+            try { ctx.startActivity(i) } catch (_: Exception) { /* no device-admin screen on this phone: protection stays optional */ }
         }
 
         if (!admin) Spacer(Modifier.height(12.dp))
@@ -610,10 +610,12 @@ private fun SetupScreen(
             try {
                 i?.let { ctx.startActivity(it) }
             } catch (_: Exception) {
-                ctx.startActivity(
-                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}"))
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
+                try {
+                    ctx.startActivity(
+                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}"))
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                } catch (_: Exception) { /* nothing left to open */ }
             }
         }
 

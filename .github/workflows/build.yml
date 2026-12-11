@@ -36,25 +36,25 @@ jobs:
             echo "::warning::No KEYSTORE_BASE64 secret: this APK gets a one-off debug key and will not install over the previous build."
           fi
 
-      - name: Build debug APK
+      - name: Build release APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleRelease --no-daemon
 
       - name: Name APK and hash it
         run: |
           VERSION=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | cut -d'"' -f2)
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          cp app/build/outputs/apk/debug/app-debug.apk maatram-hardlock.apk
+          cp app/build/outputs/apk/release/app-release.apk maatram-hardlock.apk
           cp maatram-hardlock.apk "maatram-hardlock-v$VERSION.apk"
           sha256sum maatram-hardlock.apk > maatram-hardlock.apk.sha256
           cat maatram-hardlock.apk.sha256
 
       - uses: actions/upload-artifact@v4
         with:
-          name: maatram-hardlock-debug
+          name: maatram-hardlock
           path: maatram-hardlock.apk
 
       # Public download used by maatram.co.in/download.html:
